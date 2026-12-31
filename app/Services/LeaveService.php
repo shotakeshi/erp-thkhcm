@@ -81,9 +81,11 @@ class LeaveService extends BaseService
                 'status' => LeaveApplicationStatus::PENDING,
             ]);
 
-            $this->notifyLeaveRoom(
-                new LeaveApplicationSubmitted($leaveApplication, $this->chatWorkRecipients($leaveApplication))
-            );
+            DB::afterCommit(function () use ($leaveApplication): void {
+                rescue(fn () => $this->notifyLeaveRoom(
+                    new LeaveApplicationSubmitted($leaveApplication, $this->chatWorkRecipients($leaveApplication))
+                ));
+            });
 
             return $leaveApplication;
         });
@@ -111,9 +113,11 @@ class LeaveService extends BaseService
                 'approved_at' => now(),
             ]);
 
-            $this->notifyLeaveRoom(
-                new LeaveApplicationApproved($leaveApplication, $this->chatWorkRecipients($leaveApplication))
-            );
+            DB::afterCommit(function () use ($leaveApplication): void {
+                rescue(fn () => $this->notifyLeaveRoom(
+                    new LeaveApplicationApproved($leaveApplication, $this->chatWorkRecipients($leaveApplication))
+                ));
+            });
         });
     }
 
@@ -136,9 +140,11 @@ class LeaveService extends BaseService
                 'rejection_reason' => $reason,
             ]);
 
-            $this->notifyLeaveRoom(
-                new LeaveApplicationRejected($leaveApplication, $this->chatWorkRecipients($leaveApplication))
-            );
+            DB::afterCommit(function () use ($leaveApplication): void {
+                rescue(fn () => $this->notifyLeaveRoom(
+                    new LeaveApplicationRejected($leaveApplication, $this->chatWorkRecipients($leaveApplication))
+                ));
+            });
         });
     }
 
@@ -164,9 +170,11 @@ class LeaveService extends BaseService
                 'cancelled_at' => now(),
             ]);
 
-            $this->notifyLeaveRoom(
-                new LeaveApplicationCancelled($leaveApplication, $this->chatWorkRecipients($leaveApplication))
-            );
+            DB::afterCommit(function () use ($leaveApplication): void {
+                rescue(fn () => $this->notifyLeaveRoom(
+                    new LeaveApplicationCancelled($leaveApplication, $this->chatWorkRecipients($leaveApplication))
+                ));
+            });
         });
     }
 
@@ -809,7 +817,7 @@ class LeaveService extends BaseService
     }
 
     /**
-     * Queue the ChatWork summary of approved leave covering the date, mentioning HR
+     * Send the ChatWork summary of approved leave covering the date, mentioning HR
      * Returns the number of employees on leave.
      */
     public function sendDailyLeaveSummary(CarbonImmutable $date): int

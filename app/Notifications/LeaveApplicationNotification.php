@@ -4,23 +4,14 @@ namespace App\Notifications;
 
 use App\Models\LeaveApplication;
 use App\Notifications\Channels\ChatWorkChannel;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 use Illuminate\Notifications\Notification;
 
 /**
- * Queue settings and message lines shared by the ChatWork notifications of one leave application.
+ * Message lines shared by the ChatWork notifications of one leave application.
+ * Sent without a queue, so send them after the transaction commits.
  */
-abstract class LeaveApplicationNotification extends Notification implements ShouldQueueAfterCommit
+abstract class LeaveApplicationNotification extends Notification
 {
-    use Queueable;
-
-    public int $tries = 3;
-
-    public int $timeout = 30;
-
-    public int $backoff = 30;
-
     public $locale = 'vi';
 
     /**

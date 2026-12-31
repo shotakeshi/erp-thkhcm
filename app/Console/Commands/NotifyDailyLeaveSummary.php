@@ -26,7 +26,7 @@ class NotifyDailyLeaveSummary extends Command
 
         $count = $leaveService->sendDailyLeaveSummary(CarbonImmutable::createFromFormat('!Y-m-d', $date));
 
-        $this->info("Queued the leave summary for {$date}: {$count} employee(s) on leave.");
+        $this->info("Sent the leave summary for {$date}: {$count} employee(s) on leave.");
 
         return self::SUCCESS;
     }

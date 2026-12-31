@@ -5,23 +5,11 @@ namespace App\Notifications;
 use App\Models\LeaveApplication;
 use App\Notifications\Channels\ChatWorkChannel;
 use Carbon\CarbonImmutable;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Notifications\Notification;
 
-class DailyLeaveSummary extends Notification implements ShouldQueue
+class DailyLeaveSummary extends Notification
 {
-    use Queueable;
-
-    /** Bounded retries; each attempt must finish well before queue.retry_after (90s). */
-    public int $tries = 3;
-
-    public int $timeout = 30;
-
-    /** Seconds to wait before the 2nd and 3rd attempt. */
-    public int $backoff = 30;
-
     public $locale = 'vi';
 
     private const SESSION_ICONS = [
